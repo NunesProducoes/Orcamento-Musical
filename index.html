@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orçamento Musical</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">Orçamento Musical</h2>
+
+    <form id="formOrcamento" class="space-y-4">
+      <input type="text" name="nome" placeholder="Nome" required class="w-full p-2 border rounded">
+      <input type="text" name="celular" placeholder="Celular" class="w-full p-2 border rounded">
+      <input type="text" name="whatsapp" placeholder="WhatsApp" class="w-full p-2 border rounded">
+      <input type="email" name="email" placeholder="Email" class="w-full p-2 border rounded">
+
+      <!-- Campo Data do Evento -->
+      <div>
+        <label for="data_do_evento" class="block font-semibold mb-1">Data do Evento</label>
+        <input type="date" id="data_do_evento" name="data_do_evento" class="w-full p-2 border rounded">
+      </div>
+
+      <!-- Campo Hora do Evento -->
+      <div>
+        <label for="hora_do_evento" class="block font-semibold mb-1">Hora do Evento</label>
+        <input type="time" id="hora_do_evento" name="hora_do_evento" class="w-full p-2 border rounded">
+      </div>
+
+      <input type="text" name="local" placeholder="Local do evento" class="w-full p-2 border rounded">
+      <input type="text" name="endereco" placeholder="Endereço" class="w-full p-2 border rounded">
+
+      <div>
+        <label class="font-semibold">Formação Musical:</label><br>
+        <div class="flex flex-wrap gap-2 mt-1">
+          <label><input type="checkbox" name="formacao" value="DUO"> DUO</label>
+          <label><input type="checkbox" name="formacao" value="TRIO"> TRIO</label>
+          <label><input type="checkbox" name="formacao" value="QUARTETO"> QUARTETO</label>
+          <label><input type="checkbox" name="formacao" value="BANDA"> BANDA</label>
+          <label><input type="checkbox" name="formacao" value="OUTRO"> OUTRO</label>
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold">Estilos Musicais:</label><br>
+        <div class="flex flex-wrap gap-2 mt-1">
+          <label><input type="checkbox" name="estilos" value="SAMBA"> SAMBA</label>
+          <label><input type="checkbox" name="estilos" value="FORRÓ"> FORRÓ</label>
+          <label><input type="checkbox" name="estilos" value="MPB"> MPB</label>
+          <label><input type="checkbox" name="estilos" value="BOSSA"> BOSSA</label>
+          <label><input type="checkbox" name="estilos" value="DISCO"> DISCO</label>
+          <label><input type="checkbox" name="estilos" value="ELETRÔNICA"> ELETRÔNICA</label>
+          <label><input type="checkbox" name="estilos" value="ROCK"> ROCK</label>
+          <label><input type="checkbox" name="estilos" value="GOSPEL"> GOSPEL</label>
+          <label><input type="checkbox" name="estilos" value="OUTRO"> OUTRO</label>
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold">Serviços Extras:</label><br>
+        <div class="flex flex-wrap gap-2 mt-1">
+          <label><input type="checkbox" name="servicos" value="SONORIZAÇÃO"> SONORIZAÇÃO</label>
+          <label><input type="checkbox" name="servicos" value="PALCO"> PALCO</label>
+          <label><input type="checkbox" name="servicos" value="ILUMINAÇÃO"> ILUMINAÇÃO</label>
+          <label><input type="checkbox" name="servicos" value="DJ"> DJ</label>
+        </div>
+      </div>
+
+      <textarea name="observacao" placeholder="Observações" class="w-full p-2 border rounded"></textarea>
+
+      <button type="button" onclick="enviarWhatsApp()" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+
+<script>
+function enviarWhatsApp() {
+  const form = document.getElementById('formOrcamento');
+  const data = new FormData(form);
+  let msg = 'Orçamento Musical:%0A';
+
+  // Ajustando os nomes para bater com os campos
+  const simples = ['nome','celular','whatsapp','email','data_do_evento','hora_do_evento','local','endereco','observacao'];
+  for (let key of simples) {
+    msg += key + ': ' + (data.get(key) || '') + '%0A';
+  }
+
+  // Campos múltiplos
+  const multiplo = ['formacao','estilos','servicos'];
+  for (let key of multiplo) {
+    let vals = [];
+    form.querySelectorAll(`[name="${key}"]:checked`).forEach(el => vals.push(el.value));
+    msg += key + ': ' + vals.join(', ') + '%0A';
+  }
+
+  // Abra o WhatsApp (substitua pelo seu número com DDI+DDD)
+  window.open('https://wa.me/5571981895439?text=' + msg, '_blank');
+}
+</script>
+</body>
+</html>
